@@ -11,7 +11,11 @@ async function Registrati(params) {
         body: `username=${username}&password=${password}`
     });
 
-    window.location.href = "/static/html/login.html"; 
+    if (json.messaggio == 1) {
+        window.location.href = "/home";  // ✅ reindirizza alla pagina home
+    } else {
+        return alert("Username e password gia esistenti");
+    } 
 }
 
 
@@ -38,10 +42,10 @@ async function loggati() {
     if (json.messaggio == 1) {
         window.location.href = "/home";  // ✅ reindirizza alla pagina home
     } else {
-        document.getElementById("Arisultato").innerText = "Accesso negato";
+        return alert("Accesso negato");
     }
 }
 
 
 document.getElementById('bottone').addEventListener('click', Registrati);
-document.getElementById('bottone').addEventListener('click', loggati);
+document.getElementById('Abottone').addEventListener('click', loggati);

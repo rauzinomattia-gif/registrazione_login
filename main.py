@@ -17,18 +17,30 @@ def home():
 def home_page():
     return FileResponse('static/html/home.html')
 
+@app.get("/log")
+def home_page():
+    return FileResponse('static/html/login.html')
+
 
 @app.post("/reg") 
 def Registrazione(username: str = Form(...), password: str = Form(...)):
-    df.loc[len(df)] = [username, password]
-    df.to_excel("/workspaces/registrazione_login/dati.xlsx", index=False)
-    return {"messaggio": 1}
+    df = pd.read_excel("/workspaces/registrazione_login/dati.xlsx")
+    risultato = df[df["USERNAME"] == username]
+    if risultato.empty:
+        df.loc[len(df)] = [username, password]
+        df.to_excel("/workspaces/registrazione_login/dati.xlsx", index=False)
+        return {"messaggio": 1}
+    else:
+        return {"messaggio": 0}
 
 
 @app.post("/login")
 def Controlla(username: str = Form(...), password: str = Form(...)):
+    df = pd.read_excel("/workspaces/registrazione_login/dati.xlsx")
     risultato = df[(df["USERNAME"] == username) & (df["PASSWORD"] == password)]
     if not risultato.empty:
         return {"messaggio": 1}
     else:
         return {"messaggio": 0}
+
+print(df)
